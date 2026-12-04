@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reporta y consulta puntos de acumulación de residuos en Ate, Lima.">
+  <title>ReportaYa · Reportes de residuos en Ate</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header><div class="bar"><a class="brand" href="#inicio"><span>R</span> ReportaYa</a><nav aria-label="Principal"><button id="citizen" aria-pressed="true">Vista vecinal</button><button id="manage" aria-pressed="false">Gestión</button></nav></div></header>
+  <main id="inicio">
+    <section class="hero">
+      <div><p class="location">ATE, LIMA · PROYECTO ACADÉMICO</p><h1>Por un Ate<br>más limpio.</h1><p>Reporta residuos acumulados en tu barrio y sigue el estado de cada caso.</p></div>
+      <button id="new" class="primary">＋ Nuevo reporte</button>
+    </section>
+    <p id="notice" role="status"></p>
+    <section id="stats" class="stats" aria-label="Resumen de reportes"></section>
+    <section id="insights" hidden></section>
+    <div class="workspace">
+      <section class="panel map-panel"><div class="panel-head"><h2>Mapa de reportes</h2><p id="map-hint">Selecciona un marcador para consultar el caso.</p></div><div class="map"><div id="map-tiles"></div><div id="map-pins"></div><div class="map-controls"><button id="zoom-in" aria-label="Acercar">+</button><button id="zoom-out" aria-label="Alejar">−</button></div><a class="credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div></section>
+      <section class="panel"><div class="panel-head"><h2 id="list-title">Reportes del distrito</h2><div class="filters"><label>Estado<select id="state-filter"></select></label><label>Zona<select id="zone-filter"></select></label><label id="priority-wrap" hidden>Prioridad<select id="priority-filter"></select></label></div></div><div id="list"></div></section>
+    </div>
+    <footer>ReportaYa · ODS 11 · Demo académica con almacenamiento en este navegador.</footer>
+  </main>
+  <dialog id="dialog">
+    <div class="dialog-top"><h2 id="dialog-title"></h2><button id="close" aria-label="Cerrar">×</button></div>
+    <form id="report-form" hidden>
+      <label>Zona<select name="zone" required></select></label>
+      <label>Tipo de residuo<select name="type" required><option>Residuos domésticos</option><option>Escombros</option><option>Residuos comerciales</option><option>Otros residuos sólidos</option></select></label>
+      <label>Referencia del lugar<input name="address" required maxlength="100" placeholder="Calle, cruce o punto de referencia"></label>
+      <label>Descripción<textarea name="description" required maxlength="300" rows="3" placeholder="Describe lo que encontraste"></textarea></label>
+      <label>Foto del lugar<input name="photo" type="file" accept="image/*" required></label>
+      <fieldset><legend>Ubicación del reporte</legend><div class="coordinates"><label>Latitud<input name="lat" type="number" step="any" min="-90" max="90" required></label><label>Longitud<input name="lng" type="number" step="any" min="-180" max="180" required></label></div><div class="actions"><button type="button" id="pick">Elegir en el mapa</button><button type="button" id="gps">Usar mi ubicación</button></div></fieldset>
+      <p id="form-status" role="status"></p><button class="primary" type="submit">Registrar reporte</button>
+    </form>
+    <div id="detail" hidden></div>
+  </dialog>
+  <dialog id="photo-viewer" aria-labelledby="photo-title">
+    <div class="dialog-top"><h2 id="photo-title"></h2><form method="dialog"><button aria-label="Cerrar imagen">×</button></form></div>
+    <img id="full-photo" alt="">
+  </dialog>
+</body>
+</html>
